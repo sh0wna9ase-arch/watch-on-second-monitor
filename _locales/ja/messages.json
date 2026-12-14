@@ -1,0 +1,69 @@
+{
+  "extName": { "message": "Watch on Second Monitor" },
+  "extDescription": { "message": "メインモニタで開いた動画リンク（YouTube・ニコニコ動画など、設定画面で指定）を、サブモニタのChromeウィンドウ（バックグラウンドタブ）または新規ウィンドウで開きます。3台以上のモニタにも対応。" },
+  "settingsTitle": { "message": "Watch on Second Monitor の設定" },
+  "contextMenuOpenOnSub": { "message": "サブモニタで開く" },
+
+  "monitors": { "message": "モニタ" },
+  "monitorsHint": { "message": "「クリック元」のモニタにある Chrome ウィンドウで対象のリンクを開くと、「開く先」のモニタで開きます。番号はこの拡張での番号で、Windows の設定の番号とは違うことがあります。" },
+  "thNumber": { "message": "番号" },
+  "thMonitor": { "message": "モニタ" },
+  "thGeometry": { "message": "解像度・位置" },
+  "roleSource": { "message": "クリック元" },
+  "roleTarget": { "message": "開く先" },
+  "identify": { "message": "モニタを識別" },
+  "identifyHint": { "message": "各モニタの中央に番号を3秒間表示します" },
+  "noName": { "message": "（名前なし）" },
+  "windowsPrimary": { "message": "Windows のメインディスプレイ" },
+  "position": {
+    "message": "位置 ($X$, $Y$)",
+    "placeholders": { "x": { "content": "$1" }, "y": { "content": "$2" } }
+  },
+  "ariaSource": {
+    "message": "モニタ $N$ をクリック元にする",
+    "placeholders": { "n": { "content": "$1" } }
+  },
+  "ariaTarget": {
+    "message": "モニタ $N$ を開く先にする",
+    "placeholders": { "n": { "content": "$1" } }
+  },
+  "singleDisplay": { "message": "モニタが1台のため、この拡張は動作しません（右クリックメニューは隣のタブに開きます）。モニタの設定は保存済みのまま変わりません。" },
+
+  "targets": { "message": "対象URL" },
+  "targetsHint": { "message": "1行に1つ。書式は <code>&lt;スキーム&gt;://&lt;ホスト&gt;&lt;パス&gt;</code>。スキームは <code>http</code> / <code>https</code> / <code>*</code>（両方）、ホストの <code>*.example.com</code> は example.com とそのサブドメインに一致、パスは「/パス?クエリ」全体と照合し <code>*</code> は任意の文字列です。" },
+  "testUrlPlaceholder": { "message": "URL を入力すると、対象になるか判定します" },
+  "testHit": { "message": "✓ 対象（開く先のモニタで開く）" },
+  "testMiss": { "message": "✗ 対象外（通常どおり開く）" },
+
+  "ignore": { "message": "対象外サイト" },
+  "ignoreHint": { "message": "1行に1つ、ホストだけを書きます。このサイトのページ上のクリックと、このサイトのタブから開いた新規タブには何もしません（サイト内の閲覧を妨げないため）。" },
+
+  "behavior": { "message": "動作" },
+  "fallbackLabel": { "message": "クリック以外で開いた新規タブも移動する（window.open、他アプリからのリンク、リダイレクトなど）" },
+  "contextMenuLabel": { "message": "リンクの右クリックメニューに「サブモニタで開く」を表示する" },
+
+  "save": { "message": "保存" },
+  "reset": { "message": "config.json の既定値を読み込む" },
+  "errTargetFormat": { "message": "書式が正しくありません:" },
+  "errHostFormat": { "message": "ホスト名の書式が正しくありません（スキームやパスは書きません）:" },
+  "errFieldTargets": { "message": "対象URL" },
+  "errFieldIgnore": { "message": "対象外サイト" },
+  "errFieldSource": { "message": "クリック元のモニタ（1台以上選んでください）" },
+  "needsFix": {
+    "message": "修正が必要: $LIST$",
+    "placeholders": { "list": { "content": "$1" } }
+  },
+  "listSeparator": { "message": "、" },
+  "unsaved": { "message": "未保存の変更があります" },
+  "saved": { "message": "保存しました。開いているページにも反映されます。" },
+  "defaultsLoaded": { "message": "config.json の既定値を読み込みました。「保存」で反映されます。" },
+  "defaultsFailed": {
+    "message": "config.json を読み込めませんでした: $ERR$",
+    "placeholders": { "err": { "content": "$1" } }
+  },
+
+  "identifyTitle": {
+    "message": "モニタ $N$",
+    "placeholders": { "n": { "content": "$1" } }
+  }
+}

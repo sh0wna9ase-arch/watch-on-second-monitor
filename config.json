@@ -1,0 +1,11 @@
+{
+  "targets": [
+    "*://*.youtube.com/watch?*", "*://*.nicovideo.jp/watch/*"
+  ],
+  "ignoreOnSites": [
+    "*.youtube.com",
+    "youtu.be"
+  ],
+  "fallback": true,
+  "contextMenu": true
+}

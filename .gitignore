@@ -1,0 +1,7 @@
+# Local development notes
+CLAUDE.md
+.claude/
+README.txt
+
+# Build artifacts
+*.zip

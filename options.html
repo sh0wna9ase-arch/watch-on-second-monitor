@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title data-i18n="settingsTitle"></title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<header>
+  <img src="icons/icon48.png" alt="" width="32" height="32">
+  <h1 data-i18n="settingsTitle"></h1>
+</header>
+
+<main>
+  <section>
+    <h2 data-i18n="monitors"></h2>
+    <p class="hint" data-i18n="monitorsHint"></p>
+    <div id="layout" class="layout" aria-hidden="true"></div>
+    <table id="displays">
+      <thead><tr>
+        <th data-i18n="thNumber"></th>
+        <th data-i18n="thMonitor"></th>
+        <th data-i18n="thGeometry"></th>
+        <th class="c" data-i18n="roleSource"></th>
+        <th class="c" data-i18n="roleTarget"></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="row">
+      <button type="button" id="identify" data-i18n="identify"></button>
+      <span class="hint" data-i18n="identifyHint"></span>
+    </p>
+    <p id="displayNote" class="note" hidden></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="targets"></h2>
+    <p class="hint" data-i18n-html="targetsHint"></p>
+    <textarea id="targets" rows="5" spellcheck="false"></textarea>
+    <div id="targetsErr" class="errors"></div>
+    <div class="tester">
+      <input id="testUrl" type="url" data-i18n-placeholder="testUrlPlaceholder">
+      <span id="testResult"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="ignore"></h2>
+    <p class="hint" data-i18n="ignoreHint"></p>
+    <textarea id="ignore" rows="4" spellcheck="false"></textarea>
+    <div id="ignoreErr" class="errors"></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="behavior"></h2>
+    <label class="check"><input type="checkbox" id="fallback"> <span data-i18n="fallbackLabel"></span></label>
+    <label class="check"><input type="checkbox" id="contextMenu"> <span data-i18n="contextMenuLabel"></span></label>
+  </section>
+</main>
+
+<footer>
+  <button type="button" id="save" class="primary" data-i18n="save"></button>
+  <button type="button" id="reset" data-i18n="reset"></button>
+  <span id="status" role="status"></span>
+</footer>
+
+<script src="common.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
