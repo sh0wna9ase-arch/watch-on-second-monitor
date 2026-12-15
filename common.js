@@ -6,6 +6,9 @@
 //   パス    : 「/パス?クエリ」全体と照合。* は任意の文字列
 // ignoreOnSites はホストだけを書く（書式は上のホストと同じ）
 // 大文字小文字は区別しない
+//
+// どちらも「/パターン/フラグ」と書くと正規表現になる（targets は URL 全体、ignoreOnSites はホスト名と照合）
+//   フラグは i / m / s / u のみ（g / y は test() が状態を持つので不可）。先頭・末尾の一致は ^ $ で自分で指定する
 
 // 設定の既定値（config.json に無いキーはこれで補う）
 // sourceDisplays / targetDisplay は { id, name } で、null は自動（クリック元=Windowsのメイン、開く先=それ以外の最初のモニタ）
@@ -25,12 +28,44 @@ function withDefaults(cfg) {
 const TARGET_PATTERN_RE = /^(\*|https?):\/\/([^/]+)(\/.*)$/i;
 const HOST_PATTERN_RE = /^(\*|(\*\.)?[a-z0-9-]+(\.[a-z0-9-]+)*)$/i;
 
+const REGEX_PATTERN_RE = /^\/(.+)\/([a-z]*)$/;
+const ALLOWED_REGEX_FLAGS = /^[imsu]*$/;
+
+// 「/パターン/フラグ」なら RegExp を返す。正規表現の書式でなければ null。不正なら例外（フラグ不可は e.code = "flags"）
+function compileRegexPattern(p) {
+  const m = REGEX_PATTERN_RE.exec(String(p).trim());
+  if (!m) return null;
+  if (!ALLOWED_REGEX_FLAGS.test(m[2])) {
+    const e = new Error("Unsupported regex flags: " + m[2]);
+    e.code = "flags";
+    e.flags = m[2];
+    throw e;
+  }
+  return new RegExp(m[1], m[2]);
+}
+
+// 正規表現として不正ならその例外、そうでなければ null
+function regexPatternError(p) {
+  try {
+    compileRegexPattern(p);
+    return null;
+  } catch (e) {
+    return e;
+  }
+}
+
+function isRegexPattern(p) {
+  return REGEX_PATTERN_RE.test(String(p).trim());
+}
+
 function isValidTargetPattern(p) {
+  if (isRegexPattern(p)) return !regexPatternError(p);
   const m = TARGET_PATTERN_RE.exec(String(p));
   return !!m && HOST_PATTERN_RE.test(m[2]);
 }
 
 function isValidHostPattern(p) {
+  if (isRegexPattern(p)) return !regexPatternError(p);
   return HOST_PATTERN_RE.test(String(p));
 }
 
@@ -49,7 +84,26 @@ function compileHost(host) {
   return (h) => h === host;
 }
 
+// 対象外サイト（ホスト名と照合）。不正な正規表現は何にも一致させない
+function compileIgnoreSite(pattern) {
+  try {
+    const re = compileRegexPattern(pattern);
+    if (re) return (h) => re.test(h);
+  } catch (e) {
+    console.warn("[Watch on Second Monitor] Invalid regex in excluded sites:", pattern, e.message);
+    return () => false;
+  }
+  return compileHost(pattern);
+}
+
 function compileTarget(pattern) {
+  try {
+    const re = compileRegexPattern(pattern);
+    if (re) return (u) => re.test(u.href);
+  } catch (e) {
+    console.warn("[Watch on Second Monitor] Invalid regex in target URLs:", pattern, e.message);
+    return null;
+  }
   const m = TARGET_PATTERN_RE.exec(String(pattern));
   if (!m) {
     console.warn("[Watch on Second Monitor] Invalid target pattern:", pattern);
@@ -68,7 +122,7 @@ function compileTarget(pattern) {
 function compileConfig(cfg) {
   return {
     targets: (cfg?.targets || []).map(compileTarget).filter(Boolean),
-    ignoreSites: (cfg?.ignoreOnSites || []).map(compileHost),
+    ignoreSites: (cfg?.ignoreOnSites || []).map(compileIgnoreSite),
   };
 }
 

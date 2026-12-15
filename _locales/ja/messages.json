@@ -30,13 +30,13 @@
   "singleDisplay": { "message": "モニタが1台のため、この拡張は動作しません（右クリックメニューは隣のタブに開きます）。モニタの設定は保存済みのまま変わりません。" },
 
   "targets": { "message": "対象URL" },
-  "targetsHint": { "message": "1行に1つ。書式は <code>&lt;スキーム&gt;://&lt;ホスト&gt;&lt;パス&gt;</code>。スキームは <code>http</code> / <code>https</code> / <code>*</code>（両方）、ホストの <code>*.example.com</code> は example.com とそのサブドメインに一致、パスは「/パス?クエリ」全体と照合し <code>*</code> は任意の文字列です。" },
+  "targetsHint": { "message": "1行に1つ。書式は <code>&lt;スキーム&gt;://&lt;ホスト&gt;&lt;パス&gt;</code>。スキームは <code>http</code> / <code>https</code> / <code>*</code>（両方）、ホストの <code>*.example.com</code> は example.com とそのサブドメインに一致、パスは「/パス?クエリ」全体と照合し <code>*</code> は任意の文字列です。<br><code>/正規表現/フラグ</code> と書いた行は正規表現として URL 全体と照合します（例: <code>/^https:\\/\\/www\\.example\\.com\\/(video|live)\\//i</code>）。フラグは <code>i</code> <code>m</code> <code>s</code> <code>u</code> が使えます。" },
   "testUrlPlaceholder": { "message": "URL を入力すると、対象になるか判定します" },
   "testHit": { "message": "✓ 対象（開く先のモニタで開く）" },
   "testMiss": { "message": "✗ 対象外（通常どおり開く）" },
 
   "ignore": { "message": "対象外サイト" },
-  "ignoreHint": { "message": "1行に1つ、ホストだけを書きます。このサイトのページ上のクリックと、このサイトのタブから開いた新規タブには何もしません（サイト内の閲覧を妨げないため）。" },
+  "ignoreHint": { "message": "1行に1つ、ホストだけを書きます。このサイトのページ上のクリックと、このサイトのタブから開いた新規タブには何もしません（サイト内の閲覧を妨げないため）。<br><code>/正規表現/フラグ</code> と書いた行は正規表現としてホスト名と照合します（例: <code>/^(.+\\.)?example\\.(com|net)$$/</code>）。" },
 
   "behavior": { "message": "動作" },
   "fallbackLabel": { "message": "クリック以外で開いた新規タブも移動する（window.open、他アプリからのリンク、リダイレクトなど）" },
@@ -46,6 +46,10 @@
   "reset": { "message": "config.json の既定値を読み込む" },
   "errTargetFormat": { "message": "書式が正しくありません:" },
   "errHostFormat": { "message": "ホスト名の書式が正しくありません（スキームやパスは書きません）:" },
+  "errRegexFlags": {
+    "message": "フラグ「$FLAGS$」は使えません（i, m, s, u のみ）",
+    "placeholders": { "flags": { "content": "$1" } }
+  },
   "errFieldTargets": { "message": "対象URL" },
   "errFieldIgnore": { "message": "対象外サイト" },
   "errFieldSource": { "message": "クリック元のモニタ（1台以上選んでください）" },

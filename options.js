@@ -176,14 +176,21 @@ async function identify() {
 
 const lines = (id) => $(id).value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
 
+// 不正な行の表示。正規表現の行は理由（構文エラー・使えないフラグ）も添える
+function describeBad(p) {
+  const e = isRegexPattern(p) && regexPatternError(p);
+  if (!e) return p;
+  return `${p}  — ${e.code === "flags" ? t("errRegexFlags", e.flags) : e.message}`;
+}
+
 function validate() {
   const errs = [];
   const badTargets = lines("targets").filter((p) => !isValidTargetPattern(p));
-  $("targetsErr").textContent = badTargets.length ? t("errTargetFormat") + "\n" + badTargets.join("\n") : "";
+  $("targetsErr").textContent = badTargets.length ? t("errTargetFormat") + "\n" + badTargets.map(describeBad).join("\n") : "";
   if (badTargets.length) errs.push(t("errFieldTargets"));
 
   const badHosts = lines("ignore").filter((p) => !isValidHostPattern(p));
-  $("ignoreErr").textContent = badHosts.length ? t("errHostFormat") + "\n" + badHosts.join("\n") : "";
+  $("ignoreErr").textContent = badHosts.length ? t("errHostFormat") + "\n" + badHosts.map(describeBad).join("\n") : "";
   if (badHosts.length) errs.push(t("errFieldIgnore"));
 
   if (displays.length >= 2 && !sourceIds.size) errs.push(t("errFieldSource"));

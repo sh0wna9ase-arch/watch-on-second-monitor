@@ -75,11 +75,21 @@ Examples:
 *://youtu.be/*
 ```
 
-The settings page has a box where you can enter a URL and check whether it matches.
+**Regular expressions:** a line written as `/regex/flags` is a JavaScript regular expression matched against the **full URL**.
+Allowed flags are `i`, `m`, `s`, `u` (`g` and `y` are not allowed). The match is not anchored, so use `^` / `$` as needed —
+for example, start with `^https?:\/\/` so that a URL merely *containing* the address in its query string does not match.
+
+```
+/^https:\/\/www\.example\.com\/(video|live)\//i
+```
+
+The settings page has a box where you can enter a URL and check whether it matches. Invalid lines (including regex syntax errors) are shown with the reason, and cannot be saved.
 
 ### Excluded sites
 
 One host per line (same host syntax as above). On these sites the extension does nothing, so browsing within the site is not disturbed. New tabs opened from these sites are also left alone. Default: `*.youtube.com`, `youtu.be`.
+
+A line written as `/regex/flags` is a regular expression matched against the **host name**, e.g. `/^(.+\.)?example\.(com|net)$/`.
 
 ### Behavior
 
@@ -162,7 +172,9 @@ Chrome ウェブストアには未公開のため、「パッケージ化され�
 
 - **モニタ**: 各モニタを「クリック元」（複数可）／「開く先」（1台）に設定します。未設定のときは、クリック元 = Windows のメインディスプレイ、開く先 = それ以外の最初のモニタです。「モニタを識別」で各モニタに番号を表示できます（番号はこの拡張での番号で、Windows の番号とは違うことがあります）。
 - **対象URL**: 1行に1つ、`<スキーム>://<ホスト><パス>` の形式で書きます（例: `*://*.youtube.com/watch?*`）。ホストの `*.example.com` は example.com とそのサブドメインに一致し、パスの `*` は任意の文字列に一致します。`youtu.be` の短縮リンクも対象にするなら `*://youtu.be/*` を追加します。
-- **対象外サイト**: 1行に1つ、ホストだけを書きます。このサイトのページ上では何もしません。
+  - `/正規表現/フラグ` と書いた行は正規表現として **URL 全体**と照合します（例: `/^https:\/\/www\.example\.com\/(video|live)\//i`）。フラグは `i` `m` `s` `u` が使えます（`g` `y` は不可）。部分一致なので、必要に応じて `^` `$` を付けてください。
+- **対象外サイト**: 1行に1つ、ホストだけを書きます。このサイトのページ上では何もしません。`/正規表現/フラグ` と書いた行は**ホスト名**と照合します（例: `/^(.+\.)?example\.(com|net)$/`）。
+- 書式の誤り（正規表現の構文エラーを含む）は理由とともに表示され、直すまで保存できません。
 - **動作**: クリック以外で開いた新規タブの移動、右クリックメニューの表示を ON/OFF できます。
 - 「保存」で、開いているページにもすぐ反映されます。
 - `config.json` は既定値です。初回インストール時と「config.json の既定値を読み込む」で使われます。

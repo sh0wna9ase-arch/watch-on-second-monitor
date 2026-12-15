@@ -30,13 +30,13 @@
   "singleDisplay": { "message": "Only one monitor is connected, so this extension does nothing (the context menu opens links in the next tab). Saved monitor settings are kept." },
 
   "targets": { "message": "Target URLs" },
-  "targetsHint": { "message": "One per line. Format: <code>&lt;scheme&gt;://&lt;host&gt;&lt;path&gt;</code>. The scheme is <code>http</code>, <code>https</code> or <code>*</code> (both). A host of <code>*.example.com</code> matches example.com and its subdomains. The path is matched against the whole \"/path?query\", where <code>*</code> matches any text." },
+  "targetsHint": { "message": "One per line. Format: <code>&lt;scheme&gt;://&lt;host&gt;&lt;path&gt;</code>. The scheme is <code>http</code>, <code>https</code> or <code>*</code> (both). A host of <code>*.example.com</code> matches example.com and its subdomains. The path is matched against the whole \"/path?query\", where <code>*</code> matches any text.<br>A line written as <code>/regex/flags</code> is a regular expression matched against the full URL, e.g. <code>/^https:\\/\\/www\\.example\\.com\\/(video|live)\\//i</code>. Flags: <code>i</code> <code>m</code> <code>s</code> <code>u</code>." },
   "testUrlPlaceholder": { "message": "Enter a URL to check whether it is a target" },
   "testHit": { "message": "✓ Target (opens on the destination monitor)" },
   "testMiss": { "message": "✗ Not a target (opens normally)" },
 
   "ignore": { "message": "Excluded sites" },
-  "ignoreHint": { "message": "One host per line. Clicks on pages of these sites, and new tabs opened from their tabs, are left alone so that browsing within the site is not disturbed." },
+  "ignoreHint": { "message": "One host per line. Clicks on pages of these sites, and new tabs opened from their tabs, are left alone so that browsing within the site is not disturbed.<br>A line written as <code>/regex/flags</code> is a regular expression matched against the host name, e.g. <code>/^(.+\\.)?example\\.(com|net)$$/</code>." },
 
   "behavior": { "message": "Behavior" },
   "fallbackLabel": { "message": "Also move new tabs opened in other ways than a click (window.open, links from other apps, redirects, etc.)" },
@@ -46,6 +46,10 @@
   "reset": { "message": "Load defaults from config.json" },
   "errTargetFormat": { "message": "Invalid format:" },
   "errHostFormat": { "message": "Invalid host name (do not include a scheme or path):" },
+  "errRegexFlags": {
+    "message": "unsupported flag \"$FLAGS$\" (only i, m, s, u can be used)",
+    "placeholders": { "flags": { "content": "$1" } }
+  },
   "errFieldTargets": { "message": "Target URLs" },
   "errFieldIgnore": { "message": "Excluded sites" },
   "errFieldSource": { "message": "Source monitor (select at least one)" },
