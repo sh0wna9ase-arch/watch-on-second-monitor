@@ -28,6 +28,7 @@ async function loadDefaultSettings() {
 function fillForm(cfg) {
   base = withDefaults(cfg);
   $("targets").value = (base.targets || []).join("\n");
+  $("sourcePages").value = (base.sourcePages || []).join("\n");
   $("ignore").value = (base.ignoreOnSites || []).join("\n");
   $("fallback").checked = base.fallback !== false;
   $("contextMenu").checked = base.contextMenu !== false;
@@ -189,6 +190,10 @@ function validate() {
   $("targetsErr").textContent = badTargets.length ? t("errTargetFormat") + "\n" + badTargets.map(describeBad).join("\n") : "";
   if (badTargets.length) errs.push(t("errFieldTargets"));
 
+  const badSources = lines("sourcePages").filter((p) => !isValidTargetPattern(p));
+  $("sourcePagesErr").textContent = badSources.length ? t("errTargetFormat") + "\n" + badSources.map(describeBad).join("\n") : "";
+  if (badSources.length) errs.push(t("errFieldSourcePages"));
+
   const badHosts = lines("ignore").filter((p) => !isValidHostPattern(p));
   $("ignoreErr").textContent = badHosts.length ? t("errHostFormat") + "\n" + badHosts.map(describeBad).join("\n") : "";
   if (badHosts.length) errs.push(t("errFieldIgnore"));
@@ -200,6 +205,7 @@ function validate() {
   else if (dirty) setStatus(t("unsaved"));
   else setStatus("");
   testUrl();
+  testPageUrl();
   return errs.length === 0;
 }
 
@@ -210,6 +216,16 @@ function testUrl() {
   const c = compileConfig({ targets: lines("targets").filter(isValidTargetPattern) });
   const hit = isTargetUrl(c, url);
   out.textContent = hit ? t("testHit") : t("testMiss");
+  out.className = hit ? "yes" : "no";
+}
+
+function testPageUrl() {
+  const url = $("testPageUrl").value.trim();
+  const out = $("testPageResult");
+  if (!url) { out.textContent = ""; return; }
+  const c = compileConfig({ sourcePages: lines("sourcePages").filter(isValidTargetPattern) });
+  const hit = isSourcePage(c, url);
+  out.textContent = hit ? t("testPageHit") : t("testPageMiss");
   out.className = hit ? "yes" : "no";
 }
 
@@ -230,6 +246,7 @@ async function save() {
   const cfg = {
     ...base,
     targets: lines("targets"),
+    sourcePages: lines("sourcePages"),
     ignoreOnSites: lines("ignore"),
     fallback: $("fallback").checked,
     contextMenu: $("contextMenu").checked,
@@ -266,8 +283,9 @@ async function init() {
   if (!config) config = await loadDefaultSettings().catch(() => null);
   fillForm(config);
 
-  for (const id of ["targets", "ignore", "fallback", "contextMenu"]) $(id).addEventListener("input", changed);
+  for (const id of ["targets", "sourcePages", "ignore", "fallback", "contextMenu"]) $(id).addEventListener("input", changed);
   $("testUrl").addEventListener("input", testUrl);
+  $("testPageUrl").addEventListener("input", testPageUrl);
   $("save").addEventListener("click", save);
   $("reset").addEventListener("click", resetToDefaults);
   $("identify").addEventListener("click", identify);

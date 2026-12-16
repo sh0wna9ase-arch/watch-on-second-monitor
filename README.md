@@ -17,6 +17,7 @@ in a background tab of the Chrome window that is already there, or in a new wind
   - If a Chrome window is already on the second monitor, the video opens there as a **background tab**.
   - If not, a **new window** is created on the second monitor. The window you are working in keeps focus.
 - **Configurable target URLs.** YouTube (`youtube.com/watch?…`) and Niconico (`nicovideo.jp/watch/…`) by default; add any site you like.
+- **Source pages.** Send every link to another site from pages you choose (e.g. a news aggregator) to the second monitor, even if it is not a video link.
 - **3 or more monitors.** Choose which monitors are "sources" (where you click) and which one is the "destination".
 - **Right-click menu:** "Open on second monitor" works on any link.
 - **Catches more than clicks:** links opened with `window.open`, from other apps, or through redirects can also be moved (optional).
@@ -85,6 +86,19 @@ for example, start with `^https?:\/\/` so that a URL merely *containing* the add
 
 The settings page has a box where you can enter a URL and check whether it matches. Invalid lines (including regex syntax errors) are shown with the reason, and cannot be saved.
 
+### Source pages
+
+One pattern per line, in the same format as Target URLs (regular expressions included), matched against the URL of the **page that contains the link**.
+On these pages, every link to **another site** (a different host name) is opened on the destination monitor, whether or not it is a target URL. Links within the same site (same host name) open normally, except target URLs. Note that `www.example.com` and `example.com` count as different hosts. Default: none.
+
+```
+*://news.example.com/*
+/^https:\/\/(www\.)?example\.org\/r\//
+```
+
+Source pages take priority over excluded sites for links to other sites: if a page matches both, links to other sites are opened on the destination monitor, and links within the site are left alone.
+The settings page has a box where you can enter a page URL and check whether it is a source page.
+
 ### Excluded sites
 
 One host per line (same host syntax as above). On these sites the extension does nothing, so browsing within the site is not disturbed. New tabs opened from these sites are also left alone. Default: `*.youtube.com`, `youtu.be`.
@@ -93,7 +107,7 @@ A line written as `/regex/flags` is a regular expression matched against the **h
 
 ### Behavior
 
-- **Also move new tabs opened in other ways than a click** — tabs created by `window.open`, links from other apps, redirects, etc. are moved to the destination if they become a target URL within 10 seconds and are on a source monitor.
+- **Also move new tabs opened in other ways than a click** — tabs created by `window.open`, links from other apps, redirects, etc. are moved to the destination if, within 10 seconds, they become a target URL (or a page on another site opened from a source page) and are on a source monitor. Tabs in popup windows (such as sign-in windows) are not moved.
 - **Show "Open on second monitor" in the link context menu.**
 
 ### Defaults (`config.json`)
@@ -149,6 +163,7 @@ No build step. Edit the files and click the reload button (↻) on `chrome://ext
   - サブモニタに Chrome ウィンドウがあれば、そのウィンドウに**バックグラウンドタブ**で開きます。
   - なければ、サブモニタに**新規ウィンドウ**を作って開きます（作業中のウィンドウのフォーカスはそのまま）。
 - **対象URLを設定できます。** 既定は YouTube（`youtube.com/watch?…`）とニコニコ動画（`nicovideo.jp/watch/…`）。
+- **リンク元ページを指定できます。** 指定したページ（ニュースサイトのまとめページなど）から他サイトへのリンクを、動画リンクでなくてもすべてサブモニタで開きます。
 - **3台以上のモニタに対応。** 「クリック元」（複数可）と「開く先」（1台）をモニタごとに選べます。
 - **右クリックメニュー**「サブモニタで開く」で、どのリンクでもサブモニタに開けます。
 - `window.open`・他のアプリからのリンク・リダイレクトで開いたタブも移動できます（設定で ON/OFF）。
@@ -173,6 +188,7 @@ Chrome ウェブストアには未公開のため、「パッケージ化され�
 - **モニタ**: 各モニタを「クリック元」（複数可）／「開く先」（1台）に設定します。未設定のときは、クリック元 = Windows のメインディスプレイ、開く先 = それ以外の最初のモニタです。「モニタを識別」で各モニタに番号を表示できます（番号はこの拡張での番号で、Windows の番号とは違うことがあります）。
 - **対象URL**: 1行に1つ、`<スキーム>://<ホスト><パス>` の形式で書きます（例: `*://*.youtube.com/watch?*`）。ホストの `*.example.com` は example.com とそのサブドメインに一致し、パスの `*` は任意の文字列に一致します。`youtu.be` の短縮リンクも対象にするなら `*://youtu.be/*` を追加します。
   - `/正規表現/フラグ` と書いた行は正規表現として **URL 全体**と照合します（例: `/^https:\/\/www\.example\.com\/(video|live)\//i`）。フラグは `i` `m` `s` `u` が使えます（`g` `y` は不可）。部分一致なので、必要に応じて `^` `$` を付けてください。
+- **リンク元ページ**: 書式は対象URLと同じ（正規表現も可）で、**リンクがあるページの URL** と照合します。このページ上の**他サイト（ホスト名が違うサイト）へのリンク**は、対象URLでなくてもすべて開く先のモニタで開きます。同じサイト内のリンクは、対象URLを除き通常どおり開きます（`www.example.com` と `example.com` は別のホスト扱い）。対象外サイトより優先されます（他サイトへのリンクのみ）。既定は空です。
 - **対象外サイト**: 1行に1つ、ホストだけを書きます。このサイトのページ上では何もしません。`/正規表現/フラグ` と書いた行は**ホスト名**と照合します（例: `/^(.+\.)?example\.(com|net)$/`）。
 - 書式の誤り（正規表現の構文エラーを含む）は理由とともに表示され、直すまで保存できません。
 - **動作**: クリック以外で開いた新規タブの移動、右クリックメニューの表示を ON/OFF できます。

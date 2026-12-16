@@ -2,6 +2,7 @@
   "targets": [
     "*://*.youtube.com/watch?*", "*://*.nicovideo.jp/watch/*"
   ],
+  "sourcePages": [],
   "ignoreOnSites": [
     "*.youtube.com",
     "youtu.be"

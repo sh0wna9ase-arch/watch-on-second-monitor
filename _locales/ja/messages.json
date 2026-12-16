@@ -35,8 +35,14 @@
   "testHit": { "message": "✓ 対象（開く先のモニタで開く）" },
   "testMiss": { "message": "✗ 対象外（通常どおり開く）" },
 
+  "sourcePages": { "message": "リンク元ページ" },
+  "sourcePagesHint": { "message": "1行に1つ。書式は対象URLと同じ（正規表現も可）で、リンクがあるページの URL と照合します。このページ上の他サイト（ホストが違うサイト）へのリンクは、対象URLでなくても、対象外サイトのページでも、すべて開く先のモニタで開きます。同じサイト内のリンクは通常どおり開きます。" },
+  "testPageUrlPlaceholder": { "message": "ページの URL を入力すると、リンク元ページになるか判定します" },
+  "testPageHit": { "message": "✓ リンク元ページ（他サイトへのリンクを開く先のモニタで開く）" },
+  "testPageMiss": { "message": "✗ リンク元ページではない" },
+
   "ignore": { "message": "対象外サイト" },
-  "ignoreHint": { "message": "1行に1つ、ホストだけを書きます。このサイトのページ上のクリックと、このサイトのタブから開いた新規タブには何もしません（サイト内の閲覧を妨げないため）。<br><code>/正規表現/フラグ</code> と書いた行は正規表現としてホスト名と照合します（例: <code>/^(.+\\.)?example\\.(com|net)$$/</code>）。" },
+  "ignoreHint": { "message": "1行に1つ、ホストだけを書きます。このサイトのページ上のクリックと、このサイトのタブから開いた新規タブには何もしません（サイト内の閲覧を妨げないため。リンク元ページの他サイトへのリンクは除く）。<br><code>/正規表現/フラグ</code> と書いた行は正規表現としてホスト名と照合します（例: <code>/^(.+\\.)?example\\.(com|net)$$/</code>）。" },
 
   "behavior": { "message": "動作" },
   "fallbackLabel": { "message": "クリック以外で開いた新規タブも移動する（window.open、他アプリからのリンク、リダイレクトなど）" },
@@ -51,6 +57,7 @@
     "placeholders": { "flags": { "content": "$1" } }
   },
   "errFieldTargets": { "message": "対象URL" },
+  "errFieldSourcePages": { "message": "リンク元ページ" },
   "errFieldIgnore": { "message": "対象外サイト" },
   "errFieldSource": { "message": "クリック元のモニタ（1台以上選んでください）" },
   "needsFix": {

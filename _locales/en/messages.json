@@ -35,8 +35,14 @@
   "testHit": { "message": "✓ Target (opens on the destination monitor)" },
   "testMiss": { "message": "✗ Not a target (opens normally)" },
 
+  "sourcePages": { "message": "Source pages" },
+  "sourcePagesHint": { "message": "One per line, same format as Target URLs (regular expressions too), matched against the URL of the page that contains the link. On these pages, every link to another site (a different host) opens on the destination monitor, even if it is not a target URL and even if the page is an excluded site. Links within the same site open normally." },
+  "testPageUrlPlaceholder": { "message": "Enter a page URL to check whether it is a source page" },
+  "testPageHit": { "message": "✓ Source page (links to other sites open on the destination monitor)" },
+  "testPageMiss": { "message": "✗ Not a source page" },
+
   "ignore": { "message": "Excluded sites" },
-  "ignoreHint": { "message": "One host per line. Clicks on pages of these sites, and new tabs opened from their tabs, are left alone so that browsing within the site is not disturbed.<br>A line written as <code>/regex/flags</code> is a regular expression matched against the host name, e.g. <code>/^(.+\\.)?example\\.(com|net)$$/</code>." },
+  "ignoreHint": { "message": "One host per line. Clicks on pages of these sites, and new tabs opened from their tabs, are left alone so that browsing within the site is not disturbed (links to other sites from source pages are still handled).<br>A line written as <code>/regex/flags</code> is a regular expression matched against the host name, e.g. <code>/^(.+\\.)?example\\.(com|net)$$/</code>." },
 
   "behavior": { "message": "Behavior" },
   "fallbackLabel": { "message": "Also move new tabs opened in other ways than a click (window.open, links from other apps, redirects, etc.)" },
@@ -51,6 +57,7 @@
     "placeholders": { "flags": { "content": "$1" } }
   },
   "errFieldTargets": { "message": "Target URLs" },
+  "errFieldSourcePages": { "message": "Source pages" },
   "errFieldIgnore": { "message": "Excluded sites" },
   "errFieldSource": { "message": "Source monitor (select at least one)" },
   "needsFix": {

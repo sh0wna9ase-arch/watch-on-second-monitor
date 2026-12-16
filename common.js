@@ -4,16 +4,18 @@
 //   スキーム: http / https / *（http と https の両方）
 //   ホスト  : 完全一致、または *.example.com（example.com 自身とそのサブドメイン）、* は全ホスト
 //   パス    : 「/パス?クエリ」全体と照合。* は任意の文字列
+// sourcePages（リンク元ページ）は targets と同じ書式で、リンクのあるページの URL と照合する
 // ignoreOnSites はホストだけを書く（書式は上のホストと同じ）
 // 大文字小文字は区別しない
 //
-// どちらも「/パターン/フラグ」と書くと正規表現になる（targets は URL 全体、ignoreOnSites はホスト名と照合）
+// どれも「/パターン/フラグ」と書くと正規表現になる（targets / sourcePages は URL 全体、ignoreOnSites はホスト名と照合）
 //   フラグは i / m / s / u のみ（g / y は test() が状態を持つので不可）。先頭・末尾の一致は ^ $ で自分で指定する
 
 // 設定の既定値（config.json に無いキーはこれで補う）
 // sourceDisplays / targetDisplay は { id, name } で、null は自動（クリック元=Windowsのメイン、開く先=それ以外の最初のモニタ）
 const DEFAULT_SETTINGS = {
   targets: [],
+  sourcePages: [],
   ignoreOnSites: [],
   sourceDisplays: null,
   targetDisplay: null,
@@ -96,17 +98,17 @@ function compileIgnoreSite(pattern) {
   return compileHost(pattern);
 }
 
-function compileTarget(pattern) {
+function compileTarget(pattern, label = "target URLs") {
   try {
     const re = compileRegexPattern(pattern);
     if (re) return (u) => re.test(u.href);
   } catch (e) {
-    console.warn("[Watch on Second Monitor] Invalid regex in target URLs:", pattern, e.message);
+    console.warn("[Watch on Second Monitor] Invalid regex in " + label + ":", pattern, e.message);
     return null;
   }
   const m = TARGET_PATTERN_RE.exec(String(pattern));
   if (!m) {
-    console.warn("[Watch on Second Monitor] Invalid target pattern:", pattern);
+    console.warn("[Watch on Second Monitor] Invalid pattern in " + label + ":", pattern);
     return null;
   }
   const scheme = m[1].toLowerCase();
@@ -121,14 +123,15 @@ function compileTarget(pattern) {
 // config.json の内容を判定関数に変換
 function compileConfig(cfg) {
   return {
-    targets: (cfg?.targets || []).map(compileTarget).filter(Boolean),
+    targets: (cfg?.targets || []).map((p) => compileTarget(p)).filter(Boolean),
+    sourcePages: (cfg?.sourcePages || []).map((p) => compileTarget(p, "source pages")).filter(Boolean),
     ignoreSites: (cfg?.ignoreOnSites || []).map(compileIgnoreSite),
   };
 }
 
 function parseHttpUrl(url, base) {
   try {
-    const u = new URL(url, base);
+    const u = new URL(url, base || undefined); // base が空文字だと例外になるので undefined に
     return u.protocol === "http:" || u.protocol === "https:" ? u : null;
   } catch {
     return null;
@@ -145,6 +148,27 @@ function isTargetUrl(compiled, url, base) {
 function isIgnoredSite(compiled, url) {
   const u = parseHttpUrl(url);
   return !!u && compiled.ignoreSites.some((match) => match(u.hostname));
+}
+
+// リンク元ページ（このページから他サイトへのリンクはすべて開く先のモニタで開く）か
+function isSourcePage(compiled, url) {
+  const u = parseHttpUrl(url);
+  return !!u && compiled.sourcePages.some((match) => match(u));
+}
+
+// pageUrl のページにある url へのリンクを、開く先のモニタで開くか
+//   1. リンク元ページから別のホストへのリンク → 開く（対象外サイトより優先）
+//   2. 対象外サイトのページ上 → 開かない
+//   3. 対象URLへのリンク → 開く
+function shouldOpenOnTarget(compiled, url, pageUrl) {
+  const u = parseHttpUrl(url, pageUrl);
+  if (!u) return false;
+  const page = parseHttpUrl(pageUrl);
+  if (page) {
+    if (u.hostname !== page.hostname && compiled.sourcePages.some((match) => match(page))) return true;
+    if (compiled.ignoreSites.some((match) => match(page.hostname))) return false;
+  }
+  return compiled.targets.some((match) => match(u));
 }
 
 // ---- モニタの役割（クリック元 / 開く先） ----

@@ -122,20 +122,22 @@ chrome.runtime.onMessage.addListener((msg, sender) => {
 });
 
 // 2) 新しいタブで開かれた対象URL（target=_blank以外の window.open、他アプリからのリンク、リダイレクト経由など）
-//    作成から10秒以内に対象URLになった新規タブだけを対象にする（設定の fallback で ON/OFF）
+//    作成から10秒以内に対象URL（またはリンク元ページから開いた他サイト）になった新規タブだけを対象にする（設定の fallback で ON/OFF）
 const freshTabs = new Map(); // tabId -> timer
 
 async function maybeMoveNewTab(tab, url) {
   if (!freshTabs.has(tab.id)) return;
   await configReady;
-  if (!settings.fallback || !freshTabs.has(tab.id) || !isTargetUrl(compiled, url)) return;
+  if (!settings.fallback || !freshTabs.has(tab.id)) return;
+  // 開いた元のタブのURLで判定（対象外サイトから開いたタブは除外、リンク元ページから他サイトへ開いたタブは対象）
+  const opener = tab.openerTabId != null ? await chrome.tabs.get(tab.openerTabId).catch(() => null) : null;
+  if (!freshTabs.has(tab.id) || !shouldOpenOnTarget(compiled, url, opener?.url || "")) return;
   clearTimeout(freshTabs.get(tab.id));
   freshTabs.delete(tab.id);
   try {
-    if (tab.openerTabId != null) {
-      const opener = await chrome.tabs.get(tab.openerTabId).catch(() => null);
-      if (opener && isIgnoredSite(compiled, opener.url || "")) return; // 対象外サイト（YouTube等）から開いたタブは除外
-    }
+    // ポップアップ（ログイン画面など）は動かさない
+    const win = await chrome.windows.get(tab.windowId);
+    if (win.type !== "normal") return;
     const roles = await getRoles();
     if (!(await isOnSource(tab.windowId, roles))) return;
     await openOnTarget({ tabId: tab.id, incognito: tab.incognito }, roles);
