@@ -47,6 +47,8 @@
   "behavior": { "message": "動作" },
   "fallbackLabel": { "message": "クリック以外で開いた新規タブも移動する（window.open、他アプリからのリンク、リダイレクトなど）" },
   "contextMenuLabel": { "message": "リンクの右クリックメニューに「サブモニタで開く」を表示する" },
+  "maximizeLabel": { "message": "開く先のモニタに作る新規ウィンドウを最大化する" },
+  "maximizeHint": { "message": "一瞬だけ新しいウィンドウにフォーカスが移り、すぐに元のウィンドウへ戻ります。既に開いているウィンドウの状態は変えません。" },
 
   "save": { "message": "保存" },
   "reset": { "message": "config.json の既定値を読み込む" },

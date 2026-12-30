@@ -21,6 +21,7 @@ const DEFAULT_SETTINGS = {
   targetDisplay: null,
   fallback: true,
   contextMenu: true,
+  maximizeNewWindow: false,
 };
 
 function withDefaults(cfg) {

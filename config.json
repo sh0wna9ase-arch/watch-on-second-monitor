@@ -8,5 +8,6 @@
     "youtu.be"
   ],
   "fallback": true,
-  "contextMenu": true
+  "contextMenu": true,
+  "maximizeNewWindow": false
 }

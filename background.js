@@ -95,7 +95,30 @@ async function openOnTarget({ url, tabId, incognito }, roles) {
   } else {
     opts.url = url;
   }
-  await chrome.windows.create(opts);
+  if (!settings.maximizeNewWindow) {
+    await chrome.windows.create(opts);
+    return;
+  }
+  const prev = await chrome.windows.getLastFocused().catch(() => null);
+  const win = await chrome.windows.create(opts);
+  if (win) await maximizeInBackground(win.id, prev);
+}
+
+// ウィンドウを最大化し、フォーカスを元のウィンドウ（prev）に戻す
+// state: "maximized" は focused: false と併用できないので、普通に作ったあとで最大化して戻す（フォーカスは一瞬移る）
+// 失敗しても例外は投げない（リンクは既に開いているので、呼び出し元で二重に開かせない）
+async function maximizeInBackground(windowId, prev) {
+  try {
+    await chrome.windows.update(windowId, { state: "maximized" });
+  } catch (e) {
+    console.warn("Failed to maximize the new window", e);
+  }
+  if (!prev?.focused) return; // Chrome 以外のアプリを使っていたときは、Chrome のウィンドウを前面に出さない
+  try {
+    await chrome.windows.update(prev.id, { focused: true });
+  } catch (e) {
+    console.warn("Failed to restore focus", e); // 移動したタブが最後の1枚で、元のウィンドウが閉じた場合など
+  }
 }
 
 // 1) ページ内リンクのクリック（content.jsから）

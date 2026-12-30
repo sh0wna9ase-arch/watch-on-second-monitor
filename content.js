@@ -18,14 +18,21 @@
     // 対象URLへのリンク、またはリンク元ページから他サイトへのリンク（対象外サイトのページ内の遷移は通常どおり）
     if (!a || !shouldOpenOnTarget(compiled, a.href, location.href)) return;
 
-    e.preventDefault();
-    e.stopImmediatePropagation();
-
     const newTab =
       e.button === 1 || e.ctrlKey || e.metaKey || e.shiftKey ||
       (a.target && a.target !== "_self");
 
-    chrome.runtime.sendMessage({ type: "open-youtube", url: a.href, newTab });
+    // 拡張が更新・無効化されると、開いたままのページに残ったこのスクリプトからは送信できない（chrome.runtime が無い、または例外）
+    // そのときは横取りをやめて、リンクを通常どおり開かせる（新しいスクリプトはページの再読み込みで入る）
+    try {
+      chrome.runtime.sendMessage({ type: "open-youtube", url: a.href, newTab });
+    } catch {
+      window.removeEventListener("click", handler, true);
+      window.removeEventListener("auxclick", handler, true);
+      return;
+    }
+    e.preventDefault();
+    e.stopImmediatePropagation();
   }
 
   window.addEventListener("click", handler, true);

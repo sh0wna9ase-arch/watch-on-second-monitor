@@ -39,7 +39,7 @@ This extension is not on the Chrome Web Store yet. Install it as an unpacked ext
 4. Click **Load unpacked** and select the folder.
 5. Click the extension's icon in the toolbar (it may be inside the puzzle-piece menu) to open the settings, and check the monitor assignment.
 
-To update, replace the folder's contents with the new version and click the reload button (↻) on the extension's card.
+To update, replace the folder's contents with the new version and click the reload button (↻) on the extension's card. Then reload any pages that were already open; until you do, links on them open normally.
 
 ## Settings
 
@@ -109,6 +109,7 @@ A line written as `/regex/flags` is a regular expression matched against the **h
 
 - **Also move new tabs opened in other ways than a click** — tabs created by `window.open`, links from other apps, redirects, etc. are moved to the destination if, within 10 seconds, they become a target URL (or a page on another site opened from a source page) and are on a source monitor. Tabs in popup windows (such as sign-in windows) are not moved.
 - **Show "Open on second monitor" in the link context menu.**
+- **Maximize new windows opened on the destination monitor** (off by default) — focus moves to the new window for a moment, then returns to the Chrome window you were using. Windows that are already open are not changed.
 
 ### Defaults (`config.json`)
 
@@ -130,7 +131,7 @@ The extension does not collect or send any data. Everything runs locally in your
 
 - Developed and tested on Windows 11 with Chrome.
 - A window is considered to be on a monitor if its center is inside that monitor. Minimized windows are ignored.
-- New windows are created with the size of the destination monitor's work area (not maximized, so that focus is not stolen).
+- New windows are created with the size of the destination monitor's work area. They are not maximized by default, because Chrome cannot maximize a window without giving it focus.
 
 ## Development
 
@@ -181,7 +182,7 @@ Chrome ウェブストアには未公開のため、「パッケージ化され�
 4. 「**パッケージ化されていない拡張機能を読み込む**」で、展開したフォルダを選びます。
 5. ツールバーの拡張アイコン（パズルのアイコンの中にある場合もあります）をクリックして設定画面を開き、モニタの割り当てを確認します。
 
-更新するときは、フォルダの中身を新しいバージョンで置き換え、拡張カードの更新ボタン（↻）を押します。
+更新するときは、フォルダの中身を新しいバージョンで置き換え、拡張カードの更新ボタン（↻）を押します。そのあと、開いたままのページは再読み込みしてください（再読み込みするまで、そのページのリンクは通常どおり開きます）。
 
 ### 設定
 
@@ -191,7 +192,7 @@ Chrome ウェブストアには未公開のため、「パッケージ化され�
 - **リンク元ページ**: 書式は対象URLと同じ（正規表現も可）で、**リンクがあるページの URL** と照合します。このページ上の**他サイト（ホスト名が違うサイト）へのリンク**は、対象URLでなくてもすべて開く先のモニタで開きます。同じサイト内のリンクは、対象URLを除き通常どおり開きます（`www.example.com` と `example.com` は別のホスト扱い）。対象外サイトより優先されます（他サイトへのリンクのみ）。既定は空です。
 - **対象外サイト**: 1行に1つ、ホストだけを書きます。このサイトのページ上では何もしません。`/正規表現/フラグ` と書いた行は**ホスト名**と照合します（例: `/^(.+\.)?example\.(com|net)$/`）。
 - 書式の誤り（正規表現の構文エラーを含む）は理由とともに表示され、直すまで保存できません。
-- **動作**: クリック以外で開いた新規タブの移動、右クリックメニューの表示を ON/OFF できます。
+- **動作**: クリック以外で開いた新規タブの移動、右クリックメニューの表示、新規ウィンドウの最大化（既定は OFF）を ON/OFF できます。最大化を ON にすると、一瞬だけ新しいウィンドウにフォーカスが移り、すぐに元の Chrome ウィンドウへ戻ります。既に開いているウィンドウの状態は変えません。
 - 「保存」で、開いているページにもすぐ反映されます。
 - `config.json` は既定値です。初回インストール時と「config.json の既定値を読み込む」で使われます。
 

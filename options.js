@@ -32,6 +32,7 @@ function fillForm(cfg) {
   $("ignore").value = (base.ignoreOnSites || []).join("\n");
   $("fallback").checked = base.fallback !== false;
   $("contextMenu").checked = base.contextMenu !== false;
+  $("maximizeNewWindow").checked = base.maximizeNewWindow === true;
   setRolesFrom(base);
   validate();
 }
@@ -250,6 +251,7 @@ async function save() {
     ignoreOnSites: lines("ignore"),
     fallback: $("fallback").checked,
     contextMenu: $("contextMenu").checked,
+    maximizeNewWindow: $("maximizeNewWindow").checked,
   };
   if (displays.length >= 2) {
     const byId = new Map(displays.map((d) => [d.id, d]));
@@ -283,7 +285,7 @@ async function init() {
   if (!config) config = await loadDefaultSettings().catch(() => null);
   fillForm(config);
 
-  for (const id of ["targets", "sourcePages", "ignore", "fallback", "contextMenu"]) $(id).addEventListener("input", changed);
+  for (const id of ["targets", "sourcePages", "ignore", "fallback", "contextMenu", "maximizeNewWindow"]) $(id).addEventListener("input", changed);
   $("testUrl").addEventListener("input", testUrl);
   $("testPageUrl").addEventListener("input", testPageUrl);
   $("save").addEventListener("click", save);

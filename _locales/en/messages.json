@@ -47,6 +47,8 @@
   "behavior": { "message": "Behavior" },
   "fallbackLabel": { "message": "Also move new tabs opened in other ways than a click (window.open, links from other apps, redirects, etc.)" },
   "contextMenuLabel": { "message": "Show \"Open on second monitor\" in the link context menu" },
+  "maximizeLabel": { "message": "Maximize new windows opened on the destination monitor" },
+  "maximizeHint": { "message": "Focus moves to the new window for a moment, then returns to the window you were using. Windows that are already open are not changed." },
 
   "save": { "message": "Save" },
   "reset": { "message": "Load defaults from config.json" },
